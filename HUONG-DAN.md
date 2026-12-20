@@ -1,30 +1,20 @@
-# Hướng dẫn truy cập server
+# Kết nối server vm-tam
 
-Server dùng Cloudflare Tunnel, **không cần VPN, không cần IP/port**. Cài 1 lần, sau đó vào bằng `ssh vfilms`.
+Cài 1 lần, sau đó dùng `ssh vfilms`.
 
-Điều kiện: bạn đã gửi **SSH public key** và key đó đã được thêm vào server (user `tam`).
-
----
-
-## macOS / Linux
-
-Mở Terminal, dán nguyên dòng này rồi Enter:
+## Mac / Linux
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/baopq6/vm-tam-tunel/main/setup-mac-linux.sh)
 ```
 
-## Windows
-
-Mở **PowerShell**, dán dòng này:
+## Windows (PowerShell)
 
 ```powershell
 irm https://raw.githubusercontent.com/baopq6/vm-tam-tunel/main/setup-windows.ps1 | iex
 ```
 
-> Cài xong, **mở một cửa sổ PowerShell mới** (để nhận PATH).
-
----
+Windows: cài xong mở cửa sổ PowerShell mới.
 
 ## Vào server
 
@@ -32,18 +22,16 @@ irm https://raw.githubusercontent.com/baopq6/vm-tam-tunel/main/setup-windows.ps1
 ssh vfilms
 ```
 
-- User: `tam`, có quyền `sudo` (không cần mật khẩu).
-- Đăng nhập bằng SSH key của bạn.
-- Server chạy Ubuntu 26.04, 4 CPU / 8 GB RAM / 150 GB.
+User `tam`, có sudo. Login bằng SSH key.
 
-## Chép file lên/xuống
+## Copy file
 
 ```bash
-scp ./file-cua-ban.zip vfilms:/home/tam/     # tải lên
-scp vfilms:/home/tam/ketqua.zip ./           # tải về
+scp ./file.zip vfilms:/home/tam/
+scp vfilms:/home/tam/file.zip ./
 ```
 
-## Gặp lỗi?
+## Lỗi hay gặp
 
-- `command not found: cloudflared` → mở cửa sổ Terminal/PowerShell mới.
-- `Permission denied (publickey)` → key của bạn chưa được thêm, báo lại quản trị.
+- `cloudflared: command not found` → mở terminal mới.
+- `Permission denied (publickey)` → key chưa được add, báo lại.
